@@ -18,7 +18,7 @@ make
 
 ## Options
 
-When creating a now plugin using the script there is one required option:
+When creating a new plugin using the script there is one required option:
 - `--name` CamelCaseName of the plugin you want to create it is used to name the classes and cmake project
 
 Other convenience options are:

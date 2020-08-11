@@ -121,7 +121,7 @@ When using the `--extension` flag these function will look a bit more complicate
 
 ### Model Extensions
 
-For more information about model extensions read this [Wiki Article](https://github.com/ORB-HD/rbdl-toolkit/wiki/Extending-RBDL-Models). For the purposes of a plugin you can just crease a new extension by sub classing the WrapperExtention class. And adding a extension to a loaded model is as easy as getting the model via the toolkit and calling the addExtention function:
+For more information about model extensions read this [Wiki Article](https://github.com/ORB-HD/rbdl-toolkit/wiki/Extending-RBDL-Models). For the purposes of a plugin you can just crease a new extension by sub classing the ```WrapperExtension``` class. And adding a extension to a loaded model is as easy as getting the model via the toolkit and calling the ```addExtension``` function:
 
 ```cpp
 RBDLModelWrapper* rbdl_model = nullptr;
@@ -132,7 +132,7 @@ if (parentApp->getLoadedModels()->size() == 1) {
     // if multiple models are loaded ask the user which to use
     rbdl_model = parentApp->selectModel(nullptr);
 }
-rbdl_model->addExtention(ext);
+rbdl_model->addExtension(ext);
 ```
 The `selectModel` function will bring up a selection dialog in which the user can choose the model to use. The nullptr we give this function could also be a filtering function in case we want to filter models that are loaded for certain properties such as what other extensions it might already have loaded.
 

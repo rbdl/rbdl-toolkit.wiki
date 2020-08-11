@@ -48,7 +48,7 @@ public slots:
     void loadModel(const QString &model_file); 
 
 signals:
-    void reload_files();
+    void reload();
     void reloaded_model(RBDLModelWrapper* model);
     void model_loaded(RBDLModelWrapper* model);
 

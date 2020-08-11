@@ -121,7 +121,7 @@ When using the `--extension` flag these function will look a bit more complicate
 
 ### Model Extensions
 
-There will be a different wiki article on the model extensions them selves. For the purposes of a plugin you can just crease a new extension by sub classing the WrapperExtention class. And adding a extension to a loaded model is as easy as getting the model via the toolkit and calling the addExtention function:
+For more information about model extensions read this [Wiki Article](https://github.com/ORB-HD/rbdl-toolkit/wiki/Extending-RBDL-Models). For the purposes of a plugin you can just crease a new extension by sub classing the WrapperExtention class. And adding a extension to a loaded model is as easy as getting the model via the toolkit and calling the addExtention function:
 
 ```cpp
 RBDLModelWrapper* rbdl_model = nullptr;

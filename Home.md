@@ -58,5 +58,5 @@ signals:
 ## More Topics:
 - [How to write a plugin?](https://github.com/ORB-HD/rbdl-toolkit/wiki/Writing-a-toolkit-plugin)
 - [Using Qt3d](https://github.com/ORB-HD/rbdl-toolkit/wiki/Using-Qt3D)
-- Extending RBDL models
+- [Extending RBDL models](https://github.com/ORB-HD/rbdl-toolkit/wiki/Extending-RBDL-Models)
 

@@ -22,7 +22,6 @@ class WrapperExtension {
 
 		//optional implementetion, default does nothing
 		virtual Qt3DCore::QEntity* getVisual();
-		virtual void exportData();
 };
 ```
 
@@ -59,4 +58,8 @@ model->addExtension(ext);
 ...
 ```
 
-More Todo
+When the extension is added to a model, the model will call the ```setModelParent``` function to save the reference to the model in the extension, it will also query it's name to save the instance of the extension in the model in a map.
+
+## Adding Visuals to Model
+
+When adding an extension to a model, the model will also call the ```getVisual``` function of the extension, and if it returns a ```QEntity``` it  will add it to the models root entity. That way all the visuals added in this ```QEntity``` and it's children will get displayed relative to the models anchor in the scene.

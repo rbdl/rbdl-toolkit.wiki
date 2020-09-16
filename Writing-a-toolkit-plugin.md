@@ -4,6 +4,7 @@ Toolkit Plugins
 This article will describe how to create create a new toolkit plugin by using the [toolkit-plugin-template](https://github.com/ORB-HD/toolkit-plugin-template). After a short introduction on how to use this template I will explain in detail the different parts of a plugin that might be useful to somebody creating a new one.
 
 ## Usage
+
 1. Clone the toolkit-plugin-template repo `git clone https://github.com/ORB-HD/toolkit-plugin-template`
 2. Within you will find the `create_plugin.py` python script that will create a new plugin.
 3. The script creates a new directory containing the basic code needed for a new functional plugin.
@@ -15,6 +16,12 @@ cmake -DCUSTOM_QT_PATH=<QT_Lib_PATH> -DCMAKE_BUILD_TYPE=<Release/Debug> -DTOOLKI
 make
 ```
 5. Install the plugin to the toolkit plugin directory with ```sudo make install```
+
+### Build for usage with AppImage
+To make it easy to create a plugin which will work with the rbdl-toolkit.AppImage there is another AppImage application, which will perform all the build steps required. It can be downloaded alongside the AppImage release of the toolkit.
+```
+toolkit-buildplugin-x86_64.AppImage <Path_to_Plugin_Source_Tree>
+```
 
 ## Options
 

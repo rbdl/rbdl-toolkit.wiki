@@ -18,10 +18,11 @@ make
 5. Install the plugin to the toolkit plugin directory with ```sudo make install```
 
 ### Build for usage with AppImage
-To make it easy to create a plugin which will work with the rbdl-toolkit.AppImage there is another AppImage application, which will perform all the build steps required. It can be downloaded alongside the AppImage release of the toolkit.
+To make it easy to create a plugin which will work with the rbdl-toolkit.AppImage there is another AppImage application, which will perform all the build steps required. It can be downloaded alongside the AppImage release of the toolkit. To use it replace step 4. above with the following command.
 ```
 toolkit-buildplugin-x86_64.AppImage <Path_to_Plugin_Source_Tree>
 ```
+You will now have your plugin as a shared library in your current path.
 
 ## Options
 

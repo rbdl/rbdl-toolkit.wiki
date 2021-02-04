@@ -1,5 +1,33 @@
+Creating Models
+=================
 
+In this wiki I will describe how to create Lua and URDF models. 
 
+## Lua
+
+Lua models are a data structure created in the Lua language. The components of each limb are denoted as follows, along with an example code for a right arm model. 
+
+- configuration
+- frames
+  - body - note that this does not affect the visualization and is only used to calculate joint torque
+    - com - centre of mass
+    - inertia - inertia matrix 
+    - length
+    - mass
+    - name - *why does the body not have the same name as the frame?*
+  - joint - joint directions *needs explaining*
+  - joint frame - *needs explaining - is this the offset from the parent frame? *
+  - markers - used for inverse kinematics using motion capture markers. denote expected marker position with respect to *where*?
+  - name
+  - parent - parent frame name
+  - points - is this contact modelling? 
+  - visuals - these parameters denote the parameters of the mesh overlay for visualization
+    - color
+    - dimensions - *does this rescale the size of the mesh*
+    - mesh_center - 
+    - name - *why does the body not have the same name as the frame?*
+    - src - source image
+- points
 
 ```
 return {
@@ -9,6 +37,7 @@ return {
     axis_up = { 0, 0, 1,},
   },
   frames = {
+    {
       body = {
         com = { 0, 0, -0.17118562968,},
         inertia = {
@@ -104,6 +133,12 @@ return {
       },
       name = "hand_r",
       parent = "lower_arm_r",
+      points = {
+        halx_l = {
+          color = { 0., 0.5, 0.,},
+          coordinates = { 0.1503, 0, -0.03382,},
+        },
+      },
       visuals = {
         {
           color = { 0., 0.5, 0.,},
@@ -114,5 +149,14 @@ return {
         },
       },
     },
+  },
+  gravity = { 0, 0, -9.81,},
+  points = {
+    {
+      body = "hand",
+      name = "hand_r",
+      point = { 0.1503, 0, -0.03382,},
+    },
+  },
 }
 ```

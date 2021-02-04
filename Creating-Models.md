@@ -160,3 +160,9 @@ return {
   },
 }
 ```
+
+## URDF
+
+### Loading URDF from Gazebo generated models
+
+Models generated from Gazebo would need access to the meshes that Gazebo utilizes to visualize. The pathing may need to be updated to be absolute path to work. 

@@ -21,8 +21,8 @@ The first set of example can be found in `./example/pendulum_kinematic`. See bel
 
 ### Lua Model, `pendulum.lua`
 
-To load the Lua model and the trajectory file into rbdl-toolkit, the command is `rbdl-toolkit --model pendulum.lua 
---animation pendulum.csv`
+To load the Lua model and the trajectory file into rbdl-toolkit, the command is ```rbdl-toolkit --model pendulum.lua 
+--animation pendulum.csv```
 
 ```
 rod_length = 1

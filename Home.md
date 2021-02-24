@@ -10,9 +10,9 @@ In this wiki, we will detail how to utilize rbdl-toolkit, as well as various arc
 
 ## Settings
 
-The behavior of the toolkit can be adjusted by editing the settings of the application. To easly change the Settings the Toolkit provides a nice settings editor which can be accessed via the ui. The settings are stored on disc, on Linux systems it  will be located at ```~/.config/ORB/rbdl-toolkit.conf```.
+The behavior of the toolkit can be adjusted by editing the settings of the application. To easly change the Settings the Toolkit provides a nice settings editor which can be accessed via the ui. The settings are stored on disc, on Linux systems it  will be located at ```~/.config/ORB/rbdl-toolkit.conf```. See [Settings](Settings)
 
-Plugins should document their settings in their README files. 
+Plugins should document their settings in their README files. See [Plugins](Plugins). 
 
 ## Command Line Options
 
@@ -21,22 +21,9 @@ plugins you want to load are enabled in the settings!
 
 Options may be specified multiple times in order to load multiple models for example.
 
-## Plugins
-
-This Application is extendable with qt plugins. There are two types of Plugins, core plugins and optional plugins. Their interfaces are the same, but a core plugin can not be disabled while the application is running. While the optional plugins can be enabled and disabled. 
-
-Core Plugins:
-- Animation
-- Camera Operator
-- Forces and Torques
-
-Optional Plugins:
-- Rendering (Picture and Video rendering)
-- Motion Marker Plugin
-- Inverse Kinematics Plugin
-
 ## Tutorials
 
+- 
 - To load and play an animation related to a basic 2-link pendulum example, please see [Creating Models](Creating-Models)
 - To inverse kinematics given model data, please see [Inverse Kinematics and Dynamics](Inverse-Kinematics)
 

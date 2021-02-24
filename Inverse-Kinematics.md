@@ -46,7 +46,3 @@ expected to be, denoted as the marker parameter in this example.
 RBDL uses Levenberg Marquardt least squares to perform this fit, and require the adjustment of the 
 IK `lambda` (damping factor on the fit), `max_step` (max number of iteration per frame), and `tol` (step tolerance 
 per iteration)
-
-## Inverse Dynamics
-
-Pending

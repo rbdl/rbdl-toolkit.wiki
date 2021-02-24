@@ -10,5 +10,3 @@ Additional settings can be found in [Settings](settings.md)
 
 ## Tutorials
 
-- To load and play a basic 2-link pendulum example, please see [Creating Models](creatingModels.md)
-- To calculate joint torque and inverse dynamics given model data, please see [Inverse Kinematics and Dynamics](inverseDynamics.md)

@@ -56,13 +56,13 @@ The meshes object denotes how to visualize the model. Regardless of mesh definit
 | Default model from the examples |
 
 
-| ![pendulum_nomeshcenter.png](wiki/figures/pendulum_nomeshcenter.png) | 
+| ![pendulum_nomeshcenter.png](figures/pendulum_nomeshcenter.png) | 
 |:--:| 
 | Mesh center set to `{0, 0, 0}`. |
 
 - `dimensions` sets the size of the mesh itself. If it is set to `{0.1, 0.1, 0.1}`, then it will be a 0.1 m cube. 
 
-| ![pendulum_nomeshcenter.png](https://github.com/ORB-HD/rbdl-toolkit/wiki/figures/pendulum_wide.png) | 
+| ![pendulum_nomeshcenter.png](figures/pendulum_wide.png) | 
 |:--:| 
 | Mesh center set to `{ rod_length, 0.1, rod_length}`. |
 

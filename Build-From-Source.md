@@ -34,47 +34,22 @@ Afterwards build *rbdl-toolkit* with cmake and adding the CUSTOM_QT_PATH variabl
 your [QT_INSTALL_DIR]/[QT_VERSION]/[COMPILER]. If you compiled QT yourself just set this
 variable to the -prefix you used for the compile/install.
 
-For me that looked like this:
+There may be warnings in ccmake that it can't find UnitTest, but it's just a warning and is safe to continue.
 
-```code
+From scratch, the following code works for me: 
+
+```
+sudo apt install qt5* qt3d* libeigen3-dev libassimp-dev mesa-common-dev libboost-dev
+git clone --recursive https://github.com/ORB-HD/rbdl-toolkit
+cd rbdl-toolkit
+mkdir build
+cd build
 cmake -DCUSTOM_QT_PATH=~/Qt5.13/5.13.2/gcc_64 ..
 make
+sudo make install
 ```
-
-# Settings
-
-The behavior of the toolkit can be adjusted by editing the settings of the
-application. To easly change the Settings the Toolkit provides a nice settings editor which
-can be accessed via the ui. The settings are stored on disc, on Linux systems it 
-will be located at ```~/.config/ORB/rbdl-toolkit.conf```.
-
-Plugins should document their settings in their README files. 
-
-# Command Line Options
-
-*rbdl-toolkit* supports command line options. To see all available options
-execute ``rbdl-toolkit --help``, plugins may add options so make sure all
-plugins you want to load are enabled in the settings!
-
-Options may be specified multiple times in order to load multiple models
-for example.
 
 # Plugins
 
-This Application is extendable with qt plugins. There are two types of Plugins, core plugins and
-optional plugins. Their interfaces are the same, but a core plugin can not be disabled while the
-application is running. While the optional plugins can be enabled and disabled. 
-
-Core Plugins:
-- Animation
-- Camera Operator
-- Forces and Torques
-
-Optional Plugins:
-- Rendering (Picture and Video rendering)
-- Motion Marker Plugin
-- Inverse Kinematics Plugin
-
-**Info** To also build the optional plugins you will need to set the cmake option
-`TOOLKIT_BUILD_OPTIONAL_PLUGINS` to `ON`. This might mean that you will require
+To also build the optional plugins you will need to set the cmake option `TOOLKIT_BUILD_OPTIONAL_PLUGINS` to `ON`. This might mean that you will require
 additional dependencies like `libffmpeg`.

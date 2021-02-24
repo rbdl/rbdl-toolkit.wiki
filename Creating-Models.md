@@ -112,15 +112,15 @@ model = {
   - `parent`, the frame that this frame is attached to. The world frame is named `ROOT`. 
   - `visuals` denotes the mesh that should be loaded. In this example, it refers to the `meshes` object defined earlier. 
   - `joint` denote the axes of rotation, in the order of the local frame rotation XYZ, then translation XYZ. 
-    - Multiple joints can be defined by concatination. A 3 DOF XYZ Euler joint would look like ` joint = {{ 1, 0, 0, 0, 0, 0 }, { 0, 1, 0, 0, 0, 0 }, { 0, 0, 1, 0, 0, 0 }}`
+    - Multiple joints can be defined by concatination. A 3 DOF XYZ Euler joint would look like ```joint = {{ 1, 0, 0, 0, 0, 0 }, { 0, 1, 0, 0, 0, 0 }, { 0, 0, 1, 0, 0, 0 }}```
   - `joint_frame` denotes the attachment site of the frame with respect to the parent frame. 
     - `r` denotes the translational offset. For `segment1`, no offset is set. For `segment2`, the link starts at `rod_length` away from the parent frame. If unset, this is `{0, 0, 0}`.
-    - `E` denotes the rotation matrix offset from the parent frame. If unset, this is identity `{1, 0, 0}, {0, 1, 0},
-  {0, 0, 1}`.
+    - `E` denotes the rotation matrix offset from the parent frame. If unset, this is identity ```{1, 0, 0}, {0, 1, 0},
+  {0, 0, 1}```.
       
-  | ![pendulum_doubleoffset.png](figures/pendulum_doubleoffset.png) | 
+| ![pendulum_doubleoffset.png](figures/pendulum_doubleoffset.png) | 
 |:--:| 
-| `axis_front`, `axis_right`, and `axis_up` denoted as RGB. In the example, this is set to be XYZ. |
+| `r` is set to `rod_length*2` here. |
     
 | ![pendulum_animate1.gif](figures/pendulum_animate1.gif) | 
 |:--:| 
@@ -128,8 +128,8 @@ model = {
 
 | ![pendulum_animate2.gif](figures/pendulum_animate2.gif) |
 |:--:|
-| Pendulum animating after modifying the second link attachment offset and orientation: `r = { 0., 0., -rod_length*2 
-}, E = {{1, 0, 0}, {0, 0, -1}, {0, 1, 0}}` |
+| Pendulum animating after modifying the second link attachment offset and orientation: ```r = { 0., 0., -rod_length*2 
+}, E = {{1, 0, 0}, {0, 0, -1}, {0, 1, 0}}``` |
 
 ```
 return model

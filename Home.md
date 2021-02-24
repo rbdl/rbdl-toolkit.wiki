@@ -23,7 +23,6 @@ Options may be specified multiple times in order to load multiple models for exa
 
 ## Tutorials
 
-- 
 - To load and play an animation related to a basic 2-link pendulum example, please see [Creating Models](Creating-Models)
 - To inverse kinematics given model data, please see [Inverse Kinematics and Dynamics](Inverse-Kinematics)
 

@@ -110,7 +110,7 @@ model = {
 - `frames` denote the individual frames that make up the model tree. Each frame require the following elements:
   - `name`, an unique name is required for each frame
   - `parent`, the frame that this frame is attached to. The world frame is named `ROOT`. 
-  - `visuals` denotes the mesh that should be loaded. In this example, it refers to the `meshes` object defined earlier. 
+  - `visuals` denotes the mesh that should be loaded. In this example, it refers to the `meshes` object defined earlier. Note that you can chain meshes together by adding a comma: `visuals = {meshes.rod1, meshes.joint_sph}` for example, if there there is a `joint_sph` defined that you want at the end of this link. 
   - `joint` denote the axes of rotation, in the order of the local frame rotation XYZ, then translation XYZ. 
     - Multiple joints can be defined by concatination. A 3 DOF XYZ Euler joint would look like ```joint = {{ 1, 0, 0, 0, 0, 0 }, { 0, 1, 0, 0, 0, 0 }, { 0, 0, 1, 0, 0, 0 }}```
   - `joint_frame` denotes the attachment site of the frame with respect to the parent frame. 

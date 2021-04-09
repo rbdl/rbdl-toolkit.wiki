@@ -82,11 +82,11 @@ model = {
 ```
 
 - `gravity` denotes the direction of gravity with respect to the global frame. This is an important factor when you are using RBDL to calculate joint torque, but not important in this particular instance because the dynamic parameters are not incorporated yet.
-- `configuration` denotes how the global frame is being visualized, and does not affect . The default layout of 
+- `configuration` denotes how the global frame is being visualized, and does not affect RBDL itself. This parameter is generated in the form of a rotation matrix, `R_G_M` mapping from the OpenGL frame to the model's room frame. The default layout of 
   OpenGL is `{x,
   y, z} = 
   {right, up, front}`. That is, if you do not want any rotation between the OpenGL visualization and RBDL, the 
-  configuration should be set to:
+  configuration matrix would be identity, and should be set to:
   
 ```
   configuration = {
@@ -103,7 +103,7 @@ model = {
 |:--:|
 | `axis_right`, `axis_up`, and `axis_front` (ie OpenGL XYZ), denoted as RGB, and matches up with RBDL XYZ. |
 
-  - If instead, you want Z axis to be up, a `roty(-90)*rotx(-90)` rotation can be implemented. This results in:
+  - If instead, you want Z axis to be up, a `roty(-90)*rotx(-90)` rotation can be implemented as the rotation matrix. This results in:
 
 ```
 configuration = {

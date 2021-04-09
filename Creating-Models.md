@@ -34,14 +34,14 @@ Since Lua is a programming language, simple assignment operations can be used to
 meshes = {
   rod1 = {
 	color = { 1, 0, 0 },
-	mesh_center = { 0, 0, -rod_length/2 },
-	dimensions = { 0.2, 0.2, rod_length },
+	mesh_center = {0, 0, rod_length/2},
+	dimensions = { 0.2, 0.2, rod_length},
 	src = "unit_cube.obj"
   },
   rod2 = {
 	color = { 0, 1, 0 },
-	mesh_center = { 0, 0, -rod_length/2 },
-	dimensions = { 0.1, 0.1, rod_length },
+	mesh_center = {0, 0, rod_length/2},
+	dimensions = { 0.1, 0.1, rod_length},
 	src = "unit_cube.obj"
   }
 }
@@ -69,19 +69,61 @@ The meshes object denotes how to visualize the model. Regardless of mesh definit
 - `src` denotes the source image file of the mesh. A set of default meshes can be found in `meshes\`
 
 ```
+gravity = {0, 0, -9.81},
+
 model = {
   configuration = {
-	axis_right = { -1, 0, 0 },
-	axis_front = { 0, -1, 0 },
-	axis_up =    { 0, 0, -1 },
+	axis_right = { 0, 1, 0 },
+	axis_up =    { 0, 0, 1 },
+	axis_front = { 1, 0, 0 },
   },
 
+  },
+```
+
+- `gravity` denotes the direction of gravity with respect to the global frame. This is an important factor when you are using RBDL to calculate joint torque, but not important in this particular instance because the dynamic parameters are not incorporated yet.
+- `configuration` denotes how the global frame is being visualized, and does not affect . The default layout of 
+  OpenGL is `{x,
+  y, z} = 
+  {right, up, front}`. That is, if you do not want any rotation between the OpenGL visualization and RBDL, the 
+  configuration should be set to:
+  
+```
+  configuration = {
+	axis_right = { 1, 0, 0 },
+	axis_up =    { 0, 1, 0 },
+	axis_front = { 0, 0, 1 },
+  },
+```
+
+  - In the default camera view (`Toolkit > Settings > CameraOptions`, position at `<6,3,6>` and view_center at `-4.
+34917, -1.85781, -4.63835`), then the axis directions are denoted as below:
+
+| ![pendulum_frame_default.png](figures/pendulum_frame_default.png) |
+|:--:|
+| `axis_right`, `axis_up`, and `axis_front` (ie OpenGL XYZ), denoted as RGB, and matches up with RBDL XYZ. |
+
+  - If instead, you want Z axis to be up, a `roty(-90)*rotx(-90)` rotation can be implemented. This results in:
+
+```
+configuration = {
+axis_right = { 0, 1, 0 },
+axis_up =    { 0, 0, 1 },
+axis_front = { 1, 0, 0 },
+},
+```
+
+| ![pendulum_frame_zup.png](figures/pendulum_frame_zup.png) |
+|:--:|
+| `axis_right`, `axis_up`, and `axis_front` (ie OpenGL XYZ) now corresponds to YZX. |
+
+```
   frames = {
 	{
 	  name = "segment1",
 	  parent = "ROOT",
 	  visuals = { meshes.rod1 },
-	  joint = {{ 0, 1, 0, 0, 0, 0 }},
+	  joint = {{ 1, 0, 0, 0, 0, 0 }},
 	  joint_frame = {
 		E = {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}}
 	  }
@@ -90,22 +132,15 @@ model = {
 	  name = "segment2",
 	  parent = "segment1",
 	  visuals = { meshes.rod2 },
-	  joint = {{ 0, 1, 0, 0, 0, 0 }},
+	  joint = {{ 1, 0, 0, 0, 0, 0 }},
 	  joint_frame = {
-		r = { 0, 0, -rod_length },
+		r = { 0, 0, rod_length },
 		E = {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}}
 	  }
 	}
   }
 }
 ```
-
-- `gravity` denotes the direction of gravity with respect to the global frame. This is an important factor when you are using RBDL to calculate joint torque, but not important in this particular instance because the dynamic parameters are not incorporated yet. 
-- `configuration` denotes how the global frame is being visualized. *Note that there appears to be some sort of bug where the joint rotations may not respect the global angle direction so `-1` may be needed instead of `1`*. In the default camera view (`Toolkit > Settings > CameraOptions`, position at `<6,3,6>` and view_center at `-4.34917, -1.85781, -4.63835`), then the axis directions are denoted as below:
-
-| ![pendulum_globalrgb.png](figures/pendulum_globalrgb2.png) | 
-|:--:| 
-| `axis_front`, `axis_right`, and `axis_up` denoted as RGB. In the example, this is set to be XYZ. |
 
 - `frames` denote the individual frames that make up the model tree. Each frame require the following elements:
   - `name`, an unique name is required for each frame

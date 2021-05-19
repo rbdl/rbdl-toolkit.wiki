@@ -25,9 +25,9 @@ install command for all dependencies except RBDL.
 
 Ubuntu installs qt5.9 per default and rbdl-toolkit might work with the exception
 of the rendering plugin.  In order use the rendering plugin you will have to
-install qt your self. To do this [download](https://download.qt.io/archive/qt/5.13/5.13.2/) the open source version of qt from
+install qt your self. To do this [download the open source version of qt](https://www.qt.io/download-open-source) from
 the website and follow the installation instructions. Make sure to install
-at version *5.13.2* other versions are not guaranteed to work, since Qt3D is 
+at least version *5.14* lower versions are not guaranteed to work, since Qt3D is 
 at the moment subject to many changes!
 
 Afterwards build *rbdl-toolkit* with cmake and adding the CUSTOM_QT_PATH variable set to 

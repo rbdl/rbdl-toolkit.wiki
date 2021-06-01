@@ -49,7 +49,44 @@ make
 sudo make install
 ```
 
-# Plugins
+## Plugins
 
 To also build the optional plugins you will need to set the cmake option `TOOLKIT_BUILD_OPTIONAL_PLUGINS` to `ON`. This might mean that you will require
 additional dependencies like `libffmpeg`.
+
+# Building for Windows
+
+To get RBDL-Tookit running on windows you will need to compile it from source yourself!
+
+First you need to install some tools and libraries:
+- A windows C++ compiler (for example (MinGW)[https://sourceforge.net/projects/mingw-w64]
+  - make sure to add mingw to the system environment variable path
+- CMake for Windows
+- Git
+- Install Windows make command (GnuWin32.Make) and add it to the System Environment Variable Path
+- install Microsoft Visual C++ 17 Redistributable (x86) (before Qt)
+- (Lua for Windows)[https://github.com/rjpcomputing/luaforwindows]
+- Qt Opensource version > 5.14
+- Download Eigen Librarie as Zip and extract it to a Library directory
+- Install (Boost)[https://gist.github.com/sim642/29caef3cc8afaa273ce6]
+- optional step: install Catch2 by downloading the source and build it using cmake (this step is only required if you want to run the test suite of rbdl)
+
+The first step is to build RBDL-ORB for windows
+- recursively clone the rbdl-orb repository ```git clone --recursive https://github.com/orb-hd/rbdl-orb```
+- open cmake gui and select the Path where you downloaded rbdl-orb to
+- generate build files with cmake with the configure button
+- When using the MinGW compiler select MinGW Makefiles as the target for cmake
+- There will be some errors that need to be resolved by setting the correct CMake Variables via the Variable Editor of the Cmake Program:
+  - Set the EIGEN_INCLUDE_DIR
+  - Set the BOOST_INCLUDE_DIR
+- For the Toolkit to function correctly you need to enable the following addons: luamodel, urdf, geometry
+- Also you need to enable building rbdl as a static library
+- generate the Makefile with the Generate button
+- go to the build directory with the cmd or powershell and run ```make```
+- to install rbdl into the system you need to use a shell with administrator privledges and use the command ```make install```
+
+
+The next step is to build RBDL-Toolkit:
+- recursively clone the source code ```git clone --recursive https://github.com/orb-hd/rbdl-toolkit```
+- open cmake gui and select the Path to where you just put the rbdl-toolkit source code
+- generate build files with the MinGW Makefile as the target for cmake

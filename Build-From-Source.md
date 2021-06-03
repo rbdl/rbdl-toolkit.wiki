@@ -67,7 +67,7 @@ First you need to install some tools and libraries:
 - install Microsoft Visual C++ 17 Redistributable (x86) (before Qt)
 - [Lua for Windows](https://github.com/Tieske/luawinmulti)
 - Qt Opensource version > 5.14
-- Download Eigen Librarie as Zip and extract it to a Library directory
+- Download Eigen library as Zip and extract it to a Library directory
 - Install [Boost](https://gist.github.com/sim642/29caef3cc8afaa273ce6)
 - optional step: install Catch2 by downloading the source and build it using cmake (this step is only required if you want to run the test suite of rbdl)
 - if you need support for the toolkit optional plugins you will need to install the ffmpeg dev version on windows

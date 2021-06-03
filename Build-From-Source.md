@@ -65,7 +65,7 @@ First you need to install some tools and libraries:
 - Git
 - Install Windows make command (GnuWin32.Make) and add it to the System Environment Variable Path
 - install Microsoft Visual C++ 17 Redistributable (x86) (before Qt)
-- (Lua for Windows)[https://github.com/rjpcomputing/luaforwindows]
+- (Lua for Windows)[https://github.com/Tieske/luawinmulti]
 - Qt Opensource version > 5.14
 - Download Eigen Librarie as Zip and extract it to a Library directory
 - Install (Boost)[https://gist.github.com/sim642/29caef3cc8afaa273ce6]

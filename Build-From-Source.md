@@ -59,16 +59,16 @@ additional dependencies like `libffmpeg`.
 To get RBDL-Tookit running on windows you will need to compile it from source yourself!
 
 First you need to install some tools and libraries:
-- A windows C++ compiler (for example (MinGW)[https://sourceforge.net/projects/mingw-w64]
+- A windows C++ compiler (for example [MinGW](https://sourceforge.net/projects/mingw-w64)
   - make sure to add mingw to the system environment variable path
 - CMake for Windows
 - Git
 - Install Windows make command (GnuWin32.Make) and add it to the System Environment Variable Path
 - install Microsoft Visual C++ 17 Redistributable (x86) (before Qt)
-- (Lua for Windows)[https://github.com/Tieske/luawinmulti]
+- [Lua for Windows](https://github.com/Tieske/luawinmulti)
 - Qt Opensource version > 5.14
 - Download Eigen Librarie as Zip and extract it to a Library directory
-- Install (Boost)[https://gist.github.com/sim642/29caef3cc8afaa273ce6]
+- Install [Boost](https://gist.github.com/sim642/29caef3cc8afaa273ce6)
 - optional step: install Catch2 by downloading the source and build it using cmake (this step is only required if you want to run the test suite of rbdl)
 
 The first step is to build RBDL-ORB for windows
